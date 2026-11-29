@@ -11,6 +11,9 @@ export async function generateMetadata(props: {
 }): Promise<Metadata> {
   const { locale, slug } = await props.params;
 
+  if (slug[slug.length - 1] === 'edit') {
+    slug.length -= 1;
+  }
   const page = await DivisionPageService.getBySlug(slug);
   if (page === undefined) {
     notFound();
